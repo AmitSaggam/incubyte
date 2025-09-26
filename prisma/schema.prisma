@@ -1,13 +1,15 @@
-﻿// prisma/schema.prisma
-// Prisma schema for Sweet Shop Management System
-
-generator client {
+﻿generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
 }
 
 model User {
@@ -20,16 +22,11 @@ model User {
   sweets    Sweet[]
 }
 
-enum Role {
-  USER
-  ADMIN
-}
-
 model Sweet {
   id        Int      @id @default(autoincrement())
   name      String
   category  String
-  price     Decimal  @db.Decimal(10,2)
+  price     Decimal
   quantity  Int
   ownerId   Int?
   owner     User?    @relation(fields: [ownerId], references: [id])
