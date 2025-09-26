@@ -1,4 +1,4 @@
-﻿const { PrismaClient, Prisma } = require('@prisma/client');
+﻿const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcryptjs');
 
 const prisma = new PrismaClient();
@@ -9,7 +9,7 @@ async function main() {
   await prisma.user.upsert({
     where: { email: adminEmail },
     update: {},
-    create: { email: adminEmail, password: passwordHash, role: Prisma.Role.ADMIN },
+    create: { email: adminEmail, password: passwordHash, role: 'ADMIN' },
   });
 
   await prisma.sweet.createMany({
