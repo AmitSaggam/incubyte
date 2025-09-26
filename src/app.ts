@@ -2,6 +2,7 @@
 import cors from 'cors';
 import { register, login, authenticateToken, requireAdmin } from './routes/auth';
 import { createSweet, getAllSweets, searchSweets, updateSweet, deleteSweet } from './routes/sweets';
+import { purchaseSweet, restockSweet } from './routes/inventory';
 
 const app = express();
 app.use(cors());
@@ -24,5 +25,9 @@ app.get('/api/sweets/search', authenticateToken, searchSweets);
 app.post('/api/sweets', authenticateToken, requireAdmin, createSweet);
 app.put('/api/sweets/:id', authenticateToken, requireAdmin, updateSweet);
 app.delete('/api/sweets/:id', authenticateToken, requireAdmin, deleteSweet);
+
+// Inventory routes
+app.post('/api/sweets/:id/purchase', authenticateToken, purchaseSweet);
+app.post('/api/sweets/:id/restock', authenticateToken, requireAdmin, restockSweet);
 
 export default app;

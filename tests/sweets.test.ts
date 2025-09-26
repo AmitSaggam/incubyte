@@ -17,20 +17,20 @@ describe('Sweets endpoints', () => {
     await prisma.sweet.deleteMany();
     await prisma.user.deleteMany();
 
-    // Create test user
+    // Create test user with unique email
     const userResponse = await request(app)
       .post('/api/auth/register')
       .send({
-        email: 'user@example.com',
+        email: `user-${Date.now()}@example.com`,
         password: 'password123'
       });
     userToken = userResponse.body.token;
     userId = userResponse.body.user.id;
 
-    // Create admin user
+    // Create admin user with unique email
     const adminUser = await prisma.user.create({
       data: {
-        email: 'admin@example.com',
+        email: `admin-${Date.now()}@example.com`,
         password: 'hashedpassword',
         role: 'ADMIN'
       }
