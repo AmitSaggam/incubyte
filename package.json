@@ -15,7 +15,7 @@
     "license":  "ISC",
     "description":  "",
     "devDependencies":  {
-                            "@types/jest":  "^30.0.0",
+                            "@types/jest":  "^29.5.14",
                             "@types/node":  "^24.5.2",
                             "@types/supertest":  "^6.0.3",
                             "eslint":  "^9.36.0",
