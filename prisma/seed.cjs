@@ -17,7 +17,6 @@ async function main() {
       { name: 'Ladoo', category: 'Traditional', price: 10.0, quantity: 20 },
       { name: 'Barfi', category: 'Milk', price: 15.5, quantity: 10 },
     ],
-    skipDuplicates: true,
   });
 }
 
